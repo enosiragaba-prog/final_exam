@@ -1,0 +1,281 @@
+
+/* PURPLE THEME */
+
+:root {
+  --panel: #21152f;
+  --accent: #9b59d0;
+  --accent-light: #c5a0ed;
+  --background: #eee7f7;
+  --text: #241735;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background: linear-gradient(135deg, #f4effa, #e1d4f1);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.page-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 22px;
+}
+
+.page-heading,
+.photo-frame,
+.details-panel,
+.link-panel,
+.page-footer {
+  color: #fff;
+  background: var(--panel);
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(48, 24, 76, .15);
+}
+
+/* HEADER */
+
+.page-heading {
+  min-height: 142px;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  margin-bottom: 18px;
+  text-align: center;
+  border-bottom: 4px solid var(--accent);
+}
+
+.page-heading h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: 1px;
+  color: #ffffff;
+}
+
+/* PROFILE SECTION */
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, .82fr) minmax(320px, 1.18fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.photo-column {
+  display: grid;
+  grid-template-rows: minmax(250px, 1fr);
+  gap: 10px;
+  min-width: 0;
+}
+
+.photo-frame {
+  position: relative;
+  min-height: 270px;
+  overflow: hidden;
+  border: 2px solid #7543a5;
+}
+
+.photo-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 270px;
+  object-fit: cover;
+  transition: opacity .25s ease, transform .5s ease;
+}
+
+.photo-frame img:hover {
+  transform: scale(1.025);
+}
+
+.photo-frame img.changing {
+  opacity: .2;
+}
+
+/* IMAGE ARROWS */
+
+.arrow-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: rgba(40, 19, 59, .78);
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 50%;
+  font-size: 21px;
+  cursor: pointer;
+  transition: .25s ease;
+  z-index: 5;
+}
+
+.arrow-btn:hover {
+  background: var(--accent);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.left-arrow {
+  left: 13px;
+}
+
+.right-arrow {
+  right: 13px;
+}
+
+/* DETAILS */
+
+.details-panel {
+  min-height: 328px;
+  padding: clamp(24px, 5vw, 58px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 4px solid var(--accent);
+}
+
+.details-panel h2 {
+  margin: 0 0 15px;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--accent-light);
+}
+
+.details-panel ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.details-panel li {
+  padding: 9px 0;
+  border-bottom: 1px solid #ffffff18;
+  color: #e9e0f2;
+  overflow-wrap: anywhere;
+}
+
+.details-panel li strong {
+  display: inline-block;
+  min-width: 130px;
+  color: var(--accent-light);
+}
+
+/* WEBSITE LINKS */
+
+.links-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.link-panel {
+  min-height: 150px;
+  padding: 25px 30px;
+  border-top: 3px solid var(--accent);
+}
+
+.link-panel h2 {
+  margin: 0 0 18px;
+  font-size: 1.05rem;
+  font-weight: 500;
+  font-style: italic;
+  color: #fff;
+}
+
+.link-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+
+.link-list a {
+  color: var(--accent-light);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: .2s;
+}
+
+.link-list a:hover {
+  color: #fff;
+  border-color: var(--accent-light);
+}
+
+/* FOOTER */
+
+.page-footer {
+  margin-top: 18px;
+  min-height: 54px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 12px;
+  color: #d8cbe8;
+  font-size: .9rem;
+  font-style: italic;
+  text-align: center;
+  border-top: 3px solid var(--accent);
+}
+
+.page-footer span {
+  color: #fff;
+}
+
+/* TABLET AND MOBILE */
+
+@media(max-width:767.98px) {
+
+  .page-wrap {
+    padding: 14px;
+  }
+
+  .page-heading {
+    min-height: 110px;
+  }
+
+  .profile-grid,
+  .links-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-frame,
+  .photo-frame img {
+    min-height: 300px;
+    max-height: 420px;
+  }
+
+  .details-panel {
+    min-height: auto;
+    padding: 28px;
+  }
+
+  .link-panel {
+    min-height: 130px;
+  }
+
+}
+
+@media(max-width:420px) {
+
+  .details-panel li strong {
+    min-width: 110px;
+  }
+
+  .arrow-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+  }
+
+}
